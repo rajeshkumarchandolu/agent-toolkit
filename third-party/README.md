@@ -49,5 +49,7 @@ Relative symlinks from the root into the submodules. Skills are linked per repo,
 | `skills/<name>` | `caveman/skills/*` that contain a `SKILL.md` (not `generated/`, `native/`) | 22 |
 | `skills/<name>` | `ponytail/skills/*` that contain a `SKILL.md` (not `plugin.json`) | 7 |
 | `agents/<name>.md` | `caveman/agents/cavecrew-{builder,investigator,reviewer}.md` (the rest of `caveman/agents/` is tooling, not linked) | 3 |
+| `rules/common` | `ECC/rules/common` (base rules the Java files extend) | 10 files |
+| `rules/java` | `ECC/rules/java` (Java only; plugins do not load rules, so rules apply inside this repo) | 5 files |
 
-Rules and root instructions are added in the next steps.
+Root instructions are added in the next step.
