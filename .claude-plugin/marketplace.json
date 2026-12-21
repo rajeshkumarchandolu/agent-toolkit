@@ -1,0 +1,16 @@
+{
+  "name": "rchandol",
+  "owner": {
+    "name": "Rajesh Kumar Chandolu"
+  },
+  "metadata": {
+    "description": "Rchandol's personal marketplace: the atk agent toolkit."
+  },
+  "plugins": [
+    {
+      "name": "atk",
+      "source": "./",
+      "description": "Personal agent toolkit: skills, agents, hooks and MCP config."
+    }
+  ]
+}

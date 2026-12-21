@@ -1,5 +1,12 @@
 {
   "name": "atk",
+  "version": "0.1.0",
+  "description": "Rchandol's personal agent toolkit: skills, agents, hooks and MCP config I carry to every new machine and company.",
+  "author": {
+    "name": "Rajesh Kumar Chandolu"
+  },
+  "repository": "https://github.com/rajeshkumarchandolu/agent-toolkit",
+  "license": "MIT",
   "userConfig": {
     "github_token": {
       "type": "string",
