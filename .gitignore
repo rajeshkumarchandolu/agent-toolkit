@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+
+# secrets / local overrides
+.env
+*.local.json
+
+# dependencies
+node_modules/
+
+# editors
+.vscode/
+.idea/
+
+# per-machine installer state (e.g. .install/ignore-mcp.json)
+.install/
