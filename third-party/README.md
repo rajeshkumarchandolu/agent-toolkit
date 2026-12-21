@@ -50,6 +50,6 @@ Relative symlinks from the root into the submodules. Skills are linked per repo,
 | `skills/<name>` | `ponytail/skills/*` that contain a `SKILL.md` (not `plugin.json`) | 7 |
 | `agents/<name>.md` | `caveman/agents/cavecrew-{builder,investigator,reviewer}.md` (the rest of `caveman/agents/` is tooling, not linked) | 3 |
 | `rules/common` | `ECC/rules/common` (base rules the Java files extend) | 10 files |
-| `rules/java` | `ECC/rules/java` (Java only; plugins do not load rules, so rules apply inside this repo) | 5 files |
+| `rules/java` | `ECC/rules/java` (Java only; stored here for reference; Claude Code does not auto-load a root `rules/` folder) | 5 files |
+| `AGENTS.md` | Real file that imports `@third-party/andrej-karpathy-skills/CLAUDE.md`; root `CLAUDE.md` is a soft link to it | 1 |
 
-Root instructions are added in the next step.
