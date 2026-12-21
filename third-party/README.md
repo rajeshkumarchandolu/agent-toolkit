@@ -48,5 +48,6 @@ Relative symlinks from the root into the submodules. Skills are linked per repo,
 | `skills/<name>` | `andrej-karpathy-skills/skills/*` | 1 |
 | `skills/<name>` | `caveman/skills/*` that contain a `SKILL.md` (not `generated/`, `native/`) | 22 |
 | `skills/<name>` | `ponytail/skills/*` that contain a `SKILL.md` (not `plugin.json`) | 7 |
+| `agents/<name>.md` | `caveman/agents/cavecrew-{builder,investigator,reviewer}.md` (the rest of `caveman/agents/` is tooling, not linked) | 3 |
 
-Agents, rules and root instructions are added in the next steps.
+Rules and root instructions are added in the next steps.
