@@ -1,0 +1,11 @@
+{
+  "name": "atk",
+  "userConfig": {
+    "github_token": {
+      "type": "string",
+      "title": "GitHub token",
+      "description": "Fine-grained personal access token for the GitHub MCP server",
+      "sensitive": true
+    }
+  }
+}
