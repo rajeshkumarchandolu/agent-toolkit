@@ -39,4 +39,14 @@ Never keep the same skill in both `skills/` and `third-party/`, or it loads twic
 
 ## Linked content
 
-Filled in as links are added (Phase 3): which skills, agents and rules are linked from which repo.
+Relative symlinks from the root into the submodules. Skills are linked per repo, all or none, because sibling skills call each other with `../<sibling>/...`.
+
+| Root path | Source | Count |
+|---|---|---|
+| `skills/<name>` | `superpowers/skills/*` | 15 |
+| `skills/<name>` | `ui-ux-pro-max-skill/.claude/skills/*` (note the `.claude` folder) | 7 |
+| `skills/<name>` | `andrej-karpathy-skills/skills/*` | 1 |
+| `skills/<name>` | `caveman/skills/*` that contain a `SKILL.md` (not `generated/`, `native/`) | 22 |
+| `skills/<name>` | `ponytail/skills/*` that contain a `SKILL.md` (not `plugin.json`) | 7 |
+
+Agents, rules and root instructions are added in the next steps.
