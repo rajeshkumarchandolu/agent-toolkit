@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: JSON files parse
+        run: for f in .mcp.json hooks/hooks.json .claude-plugin/*.json; do jq empty "$f"; done
+
+      - name: Scripts compile
+        run: |
+          python3 -m compileall -q install.py scripts/harness-installation
+          bash -n scripts/statusline.sh scripts/ux-designer/status-line.sh
+
+      - name: Status line segment
+        run: |
+          mkdir -p "$RUNNER_TEMP/p/.ux-designer"
+          echo '{"phase":"screens","current":"Home","done":2,"total":6}' > "$RUNNER_TEMP/p/.ux-designer/status.json"
+          out="$(jq -n --arg d "$RUNNER_TEMP/p" '{workspace:{project_dir:$d}}' | scripts/ux-designer/status-line.sh)"
+          test "$out" = "[ux-designer: stage 6/8 screens | working on: Home | screens done 2/6]"
+
+      - name: Penpot compose file is valid
+        run: docker compose -f scripts/penpot/docker-compose.yaml config -q
+
+      - name: Plugin manifest is valid
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          claude plugin validate .
+
+      - name: Commit messages have no attribution
+        if: github.event_name == 'pull_request'
+        run: |
+          range="origin/${{ github.base_ref }}..HEAD"
+          if git log "$range" --format=%B | grep -iE '^co-authored-by:|generated with'; then
+            echo "Remove the attribution lines (see rules/commit-messages.md)"; exit 1
+          fi

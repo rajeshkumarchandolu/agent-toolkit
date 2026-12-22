@@ -1,0 +1,18 @@
+[submodule "third-party/superpowers"]
+	path = third-party/superpowers
+	url = https://github.com/obra/superpowers.git
+[submodule "third-party/ui-ux-pro-max-skill"]
+	path = third-party/ui-ux-pro-max-skill
+	url = https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git
+[submodule "third-party/andrej-karpathy-skills"]
+	path = third-party/andrej-karpathy-skills
+	url = https://github.com/multica-ai/andrej-karpathy-skills.git
+[submodule "third-party/caveman"]
+	path = third-party/caveman
+	url = https://github.com/juliusbrussee/caveman.git
+[submodule "third-party/ponytail"]
+	path = third-party/ponytail
+	url = https://github.com/DietrichGebert/ponytail.git
+[submodule "third-party/ECC"]
+	path = third-party/ECC
+	url = https://github.com/affaan-m/ECC.git

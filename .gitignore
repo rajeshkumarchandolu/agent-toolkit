@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+
+# secrets / local overrides
+.env
+*.local.json
+
+# dependencies
+node_modules/
+
+# editors
+.vscode/
+.idea/
+
+# per-machine installer state (e.g. .install/ignore-mcp.json)
+.install/
+
+# ux-designer agent status (written into whichever project it runs in)
+.ux-designer/
