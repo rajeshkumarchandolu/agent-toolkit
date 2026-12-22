@@ -1,18 +1,26 @@
 # agent-toolkit
 
-Personal agent toolkit: skills, agents, hooks and MCP config I carry to every new machine and company.
-It is a Claude Code plugin (`atk`) and its own marketplace (`rchandol`), and it has a script for installing by hand.
+My personal agent toolkit: the skills, agents, hooks and MCP servers I carry to every new machine and company, in one place.
+It is a Claude Code plugin (`atk`), its own marketplace (`rchandol`), and it has a script for installing by hand.
 
 ## What is in it
 
+- **Skills:** workflow, debugging, review and test-first skills from [superpowers](https://github.com/obra/superpowers), terse-output skills from [caveman](https://github.com/juliusbrussee/caveman), more skills from [ponytail](https://github.com/DietrichGebert/ponytail), design skills from [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), and Karpathy's coding guidelines.
+- **Agents:** the three `cavecrew-*` helper agents, and `ux-designer`, my own product designer that designs in Penpot (local, free, needs Docker) or Paper. Its setup and limits are in `known-issues.md`.
+- **Hooks:** session hooks for superpowers, caveman and ponytail.
+- **MCP servers:** context7, github, paper, penpot.
+- **Also:** a status line, `AGENTS.md` (imports the Karpathy guidelines), and ECC's Java rules kept for reference.
+
+Other people's work is pulled in as git submodules (`third-party/`) and linked into `skills/` and `agents/`, never edited in place. `third-party/README.md` lists each source, license and pinned commit.
+
 ```
-skills/  agents/    symlinks into third-party/ that I picked by hand
-hooks/hooks.json    session hooks (superpowers, caveman, ponytail)
-.mcp.json           MCP servers: context7, github, paper
+skills/  agents/    symlinks into third-party/, plus agents written here (ux-designer)
+hooks/hooks.json    session hooks
+.mcp.json           MCP servers
 AGENTS.md           imports Karpathy's guidelines (CLAUDE.md links to it)
-rules/              ECC common and Java rules, kept for reference (Claude Code does not load a root rules/)
-third-party/        git submodules of other people's work: see third-party/README.md
-scripts/            statusline.sh and the installer code
+rules/              ECC common and Java rules (Claude Code does not load a root rules/)
+third-party/        git submodules of other people's work
+scripts/            status line, the local Penpot stack, and the installer code
 install.py          manual installer
 .claude-plugin/     plugin and marketplace manifests
 ```
