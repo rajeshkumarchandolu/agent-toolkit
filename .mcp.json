@@ -14,6 +14,10 @@
     "paper": {
       "type": "http",
       "url": "http://127.0.0.1:29979/mcp"
+    },
+    "penpot": {
+      "type": "http",
+      "url": "http://localhost:9001/mcp/stream"
     }
   }
 }

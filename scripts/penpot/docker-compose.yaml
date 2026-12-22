@@ -1,0 +1,138 @@
+# Local Penpot for the ux-designer agent.
+#
+# Needs Docker with about 3 GB of memory and 2 CPUs (the stack uses roughly 1.4 GB).
+#
+#   start   docker compose -f scripts/penpot/docker-compose.yaml up -d
+#   stop    docker compose -f scripts/penpot/docker-compose.yaml down      (your designs stay)
+#   open    http://localhost:9001
+#
+# All data lives in ~/.penpot-workspace, shared by every project and agent that uses this Penpot: the
+# database in postgres/, uploaded files in assets/. Start again and everything is back; delete that
+# folder to start from nothing.
+#
+# Only what is needed to design is here. Left out on purpose: the admin console, the exporter
+# (headless Chromium) and mail. Each container has a memory and CPU limit so the stack fits a small VM.
+
+name: penpot
+
+# ---------------------------------------------------------------------------------------------
+# Your login for http://localhost:9001. The penpot-init service creates it on first start; it is
+# stored in the database, so the same login works every time. Local only, change it here before
+# the first start if you like.
+# ---------------------------------------------------------------------------------------------
+x-login: &login
+  PENPOT_LOGIN_NAME: Local Designer
+  PENPOT_LOGIN_EMAIL: designer@example.com
+  PENPOT_LOGIN_PASSWORD: designer-local-1
+
+# Settings shared by the Penpot containers.
+x-penpot: &penpot
+  PENPOT_FLAGS: disable-email-verification disable-secure-session-cookies disable-admin-console enable-prepl-server enable-mcp
+  PENPOT_PUBLIC_URI: http://localhost:9001
+  PENPOT_SECRET_KEY: local-only-not-a-secret
+  PENPOT_DATABASE_URI: postgresql://penpot-postgres/penpot
+  PENPOT_DATABASE_USERNAME: penpot
+  PENPOT_DATABASE_PASSWORD: penpot
+  PENPOT_REDIS_URI: redis://penpot-valkey/0
+  PENPOT_OBJECTS_STORAGE_BACKEND: fs
+  PENPOT_OBJECTS_STORAGE_FS_DIRECTORY: /opt/data/assets
+  PENPOT_TELEMETRY_ENABLED: "false"
+
+services:
+
+  # --- Penpot ----------------------------------------------------------------------------------
+
+  penpot-frontend:
+    image: penpotapp/frontend:${PENPOT_VERSION:-2.20}
+    ports:
+      - "9001:8080"
+    volumes:
+      - ${HOME}/.penpot-workspace/assets:/opt/data/assets
+    environment:
+      <<: *penpot
+      # There is no exporter here; nginx only needs this address to resolve at startup.
+      PENPOT_EXPORTER_URI: http://127.0.0.1:6061
+    depends_on:
+      - penpot-backend
+      - penpot-mcp
+    mem_limit: 128m
+    cpus: 0.25
+
+  penpot-backend:
+    image: penpotapp/backend:${PENPOT_VERSION:-2.20}
+    volumes:
+      - ${HOME}/.penpot-workspace/assets:/opt/data/assets
+    environment:
+      <<: *penpot
+      JAVA_OPTS: -Xms256m -Xmx1024m  # without a heap limit the JVM is killed on a small VM
+    depends_on:
+      penpot-postgres:
+        condition: service_healthy
+      penpot-valkey:
+        condition: service_healthy
+    mem_limit: 1536m
+    cpus: 1
+
+  # The MCP server the agent talks to (through the frontend, at /mcp/stream).
+  penpot-mcp:
+    image: penpotapp/mcp:${PENPOT_VERSION:-2.20}
+    command: node index.js   # the image defaults to --multi-user, which needs a key in every client URL
+    environment:
+      PENPOT_MCP_ALLOWED_HOSTS: localhost,penpot-mcp   # 2.20 rejects any other Host header (the proxy sends penpot-mcp)
+    volumes:
+      - ${HOME}/.penpot-workspace/import:/import:ro   # images the agent imports (import_image reads this container's files)
+    mem_limit: 192m
+    cpus: 0.25
+
+  # One-shot: creates the login above once Penpot is up, then exits. manage.py only talks to
+  # localhost:6063, so this container shares the backend's network. Safe to run again: an
+  # existing user counts as success.
+  penpot-init:
+    image: penpotapp/backend:${PENPOT_VERSION:-2.20}
+    network_mode: service:penpot-backend
+    depends_on:
+      - penpot-backend
+    restart: "no"
+    environment: *login
+    mem_limit: 64m
+    command:
+      - bash
+      - -c
+      - |
+        for try in $$(seq 1 30); do
+          out=$$(python3 manage.py create-profile -n "$$PENPOT_LOGIN_NAME" -e "$$PENPOT_LOGIN_EMAIL" \
+            -p "$$PENPOT_LOGIN_PASSWORD" --skip-tutorial --skip-walkthrough 2>&1)
+          echo "$$out"
+          case "$$out" in *Created*|*"already exists"*) exit 0 ;; esac
+          sleep 5
+        done
+        exit 1
+
+  # --- Data stores -----------------------------------------------------------------------------
+
+  penpot-postgres:
+    image: postgres:15
+    stop_signal: SIGINT
+    command: postgres -c shared_buffers=64MB
+    volumes:
+      - ${HOME}/.penpot-workspace/postgres:/var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: penpot
+      POSTGRES_USER: penpot
+      POSTGRES_PASSWORD: penpot
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U penpot -d penpot"]
+      interval: 2s
+      retries: 15
+    mem_limit: 256m
+    cpus: 0.5
+
+  penpot-valkey:
+    image: valkey/valkey:8.1
+    command: valkey-server --maxmemory 96mb --maxmemory-policy volatile-lfu
+    healthcheck:
+      test: ["CMD-SHELL", "valkey-cli ping | grep PONG"]
+      interval: 2s
+      retries: 15
+    mem_limit: 160m
+    cpus: 0.25
