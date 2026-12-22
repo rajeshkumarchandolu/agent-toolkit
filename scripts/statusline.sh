@@ -6,8 +6,14 @@
 input="$(cat)"
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
+# An agent that shows its own state ships a segment next to its file in agents/. One arm per agent.
+case "$(printf '%s' "$input" | jq -r '.agent.name // empty' 2>/dev/null)" in
+  *ux-designer) agent_segment="$root/agents/ux-designer.statusline.sh" ;;
+esac
+
 line=""
 for segment in \
+  "${agent_segment:-}" \
   "$root/third-party/caveman/src/hooks/caveman-statusline.sh" \
   "$root/third-party/ponytail/hooks/ponytail-statusline.sh"
 do
