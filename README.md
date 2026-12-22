@@ -18,7 +18,7 @@ skills/  agents/    symlinks into third-party/, plus agents written here (ux-des
 hooks/hooks.json    session hooks
 .mcp.json           MCP servers
 AGENTS.md           imports Karpathy's guidelines (CLAUDE.md links to it)
-rules/              ECC common and Java rules (Claude Code does not load a root rules/)
+rules/              commit-message rule, plus ECC common and Java rules (Claude Code does not load a root rules/)
 third-party/        git submodules of other people's work
 scripts/            status line, the local Penpot stack, and the installer code
 install.py          manual installer
