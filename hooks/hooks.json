@@ -13,6 +13,17 @@
         ]
       },
       {
+        "matcher": "startup|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cat \"${CLAUDE_PLUGIN_ROOT}/third-party/andrej-karpathy-skills/CLAUDE.md\" 2>/dev/null || true",
+            "shell": "bash",
+            "timeout": 5
+          }
+        ]
+      },
+      {
         "hooks": [
           {
             "type": "command",
