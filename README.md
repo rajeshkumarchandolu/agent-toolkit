@@ -6,7 +6,7 @@ It is a Claude Code plugin (`atk`), its own marketplace (`rchandol`), and it has
 ## What is in it
 
 - **Skills:** workflow, debugging, review and test-first skills from [superpowers](https://github.com/obra/superpowers), terse-output skills from [caveman](https://github.com/juliusbrussee/caveman), more skills from [ponytail](https://github.com/DietrichGebert/ponytail), design skills from [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), and Karpathy's coding guidelines.
-- **Agents:** the three `cavecrew-*` helper agents, and `ux-designer`, my own product designer that designs in Penpot (local, free, needs Docker) or Paper. Its setup and limits are in `known-issues.md`.
+- **Agents:** the three `cavecrew-*` helper agents, and `ux-designer`, my own product designer that designs in Penpot (local, free, needs Docker) or Paper. Its setup and limits are in `known-issues.md`. And `backend-developer`, which collects your inputs per module and builds an API as a modular monolith, using the `multi-db-designer` skill and a stack skill (today `go-modular-api-server`).
 - **Hooks:** session hooks for superpowers, caveman and ponytail.
 - **MCP servers:** context7, github, paper, penpot.
 - **Also:** a status line, `AGENTS.md` (imports the Karpathy guidelines), and ECC's Java rules kept for reference.
@@ -14,7 +14,7 @@ It is a Claude Code plugin (`atk`), its own marketplace (`rchandol`), and it has
 Other people's work is pulled in as git submodules (`third-party/`) and linked into `skills/` and `agents/`, never edited in place. `third-party/README.md` lists each source, license and pinned commit.
 
 ```
-skills/  agents/    symlinks into third-party/, plus agents written here (ux-designer)
+skills/  agents/    symlinks into third-party/, plus agents and skills written here (ux-designer, backend-developer, go-modular-api-server, multi-db-designer)
 hooks/hooks.json    session hooks
 .mcp.json           MCP servers
 AGENTS.md           imports Karpathy's guidelines (CLAUDE.md links to it)
