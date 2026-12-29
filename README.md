@@ -7,7 +7,7 @@ It is a Claude Code plugin (`atk`), its own marketplace (`rchandol`), and it has
 
 - **Skills:** workflow, debugging, review and test-first skills from [superpowers](https://github.com/obra/superpowers), terse-output skills from [caveman](https://github.com/juliusbrussee/caveman), more skills from [ponytail](https://github.com/DietrichGebert/ponytail), design skills from [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), and Karpathy's coding guidelines.
 - **Agents:** the three `cavecrew-*` helper agents, and `ux-designer`, my own product designer that designs in Penpot (local, free, needs Docker) or Paper. Its setup and limits are in `known-issues.md`. And `backend-developer`, which collects your inputs per module and builds an API as a modular monolith, using the `multi-db-designer` skill and a stack skill (today `go-modular-api-server`).
-- **Hooks:** session hooks for superpowers, caveman and ponytail.
+- **Hooks:** session hooks for superpowers, caveman and ponytail, and a guard that blocks `Co-Authored-By` lines and "Generated with" footers in commit messages and PR text (`hooks/block-attribution.sh`).
 - **MCP servers:** context7, github, paper, penpot.
 - **Also:** a status line, `AGENTS.md` (imports the Karpathy guidelines), and ECC's Java rules kept for reference.
 
@@ -15,10 +15,10 @@ Other people's work is pulled in as git submodules (`third-party/`) and linked i
 
 ```
 skills/  agents/    symlinks into third-party/, plus agents and skills written here (ux-designer, backend-developer, go-modular-api-server, multi-db-designer)
-hooks/hooks.json    session hooks
+hooks/              hooks.json (session hooks, commit-message guard) and the guard script
 .mcp.json           MCP servers
 AGENTS.md           imports Karpathy's guidelines (CLAUDE.md links to it)
-rules/              commit-message rule, plus ECC common and Java rules (Claude Code does not load a root rules/)
+rules/              ECC common and Java rules, kept for reference (Claude Code does not load a root rules/)
 third-party/        git submodules of other people's work
 scripts/            status line, the local Penpot stack, and the installer code
 install.py          manual installer
